@@ -14,6 +14,7 @@ const teams = {
   Italija: { flag: "🇮🇹", group: "C" },
   Španija: { flag: "🇪🇸", group: "C" },
   Gruzija: { flag: "🇬🇪", group: "C" },
+  Bosna: { flag: "🇧🇦", group: "C" }, // Dodata Bosna koja nedostaje
 
   Izrael: { flag: "🇮🇱", group: "D" },
   Poljska: { flag: "🇵🇱", group: "D" },
@@ -21,21 +22,91 @@ const teams = {
   Slovenija: { flag: "🇸🇮", group: "D" },
 };
 
-// --- Parovi osmine finala (stvarni raspored 2025) ---
-const initialRoundOf16 = [
-  { matchId: "match-1", team1: "Turska", team2: "Švedska", winner: null },
-  { matchId: "match-2", team1: "Nemačka", team2: "Portugal", winner: null },
-  { matchId: "match-3", team1: "Litvanija", team2: "Letonija", winner: null },
-  { matchId: "match-4", team1: "Srbija", team2: "Finska", winner: null },
-  { matchId: "match-5", team1: "Grčka", team2: "Slovenija", winner: null },
-  { matchId: "match-6", team1: "Poljska", team2: "Španija", winner: null },
-  { matchId: "match-7", team1: "Italija", team2: "Francuska", winner: null },
-  { matchId: "match-8", team1: "Izrael", team2: "Gruzija", winner: null },
-];
+// polozaj ekipa u grupama
+const groupStandings = {
+  grupaA: {
+    1: teams.Turska,
+    2: teams.Srbija,
+    3: teams.Letonija,
+    4: teams.Portugal,
+  },
+  grupaB: {
+    1: teams.Nemačka,
+    2: teams.Litvanija,
+    3: teams.Finska,
+    4: teams.Švedska,
+  },
+  grupaC: {
+    1: teams.Grčka,
+    2: teams.Italija,
+    3: teams.Bosna,
+    4: teams.Gruzija,
+  },
+  grupaD: {
+    1: teams.Francuska,
+    2: teams.Poljska,
+    3: teams.Slovenija,
+    4: teams.Izrael,
+  },
+};
+
+// --- Generisanje osmine finala na osnovu grupnih plasmana ---
+function generateRoundOf16() {
+  return [
+    {
+      matchId: "match-1",
+      team1: groupStandings.grupaA[1].name || "Turska",
+      team2: groupStandings.grupaB[4].name || "Švedska",
+      winner: null,
+    },
+    {
+      matchId: "match-2",
+      team1: groupStandings.grupaB[1].name || "Nemačka",
+      team2: groupStandings.grupaA[4].name || "Portugal",
+      winner: null,
+    },
+    {
+      matchId: "match-3",
+      team1: groupStandings.grupaB[2].name || "Litvanija",
+      team2: groupStandings.grupaA[3].name || "Letonija",
+      winner: null,
+    },
+    {
+      matchId: "match-4",
+      team1: groupStandings.grupaA[2].name || "Srbija",
+      team2: groupStandings.grupaB[3].name || "Finska",
+      winner: null,
+    },
+    {
+      matchId: "match-5",
+      team1: groupStandings.grupaC[1].name || "Grčka",
+      team2: groupStandings.grupaD[4].name || "Izrael",
+      winner: null,
+    },
+    {
+      matchId: "match-6",
+      team1: groupStandings.grupaD[2].name || "Poljska",
+      team2: groupStandings.grupaC[3].name || "Bosna",
+      winner: null,
+    },
+    {
+      matchId: "match-7",
+      team1: groupStandings.grupaC[2].name || "Italija",
+      team2: groupStandings.grupaD[3].name || "Slovenija",
+      winner: null,
+    },
+    {
+      matchId: "match-8",
+      team1: groupStandings.grupaD[1].name || "Francuska",
+      team2: groupStandings.grupaC[4].name || "Gruzija",
+      winner: null,
+    },
+  ];
+}
 
 // --- Podaci o turniru ---
 let tournamentData = {
-  roundOf16: JSON.parse(JSON.stringify(initialRoundOf16)),
+  roundOf16: [],
   quarterfinals: [
     { matchId: "qf-1", team1: null, team2: null, winner: null },
     { matchId: "qf-2", team1: null, team2: null, winner: null },
@@ -56,7 +127,12 @@ function saveTournamentData() {
 
 function loadTournamentData() {
   const saved = localStorage.getItem("eurobasket2025");
-  if (saved) tournamentData = JSON.parse(saved);
+  if (saved) {
+    tournamentData = JSON.parse(saved);
+  } else {
+    // Ako nema sačuvanih podataka, generiši osmine finala
+    tournamentData.roundOf16 = generateRoundOf16();
+  }
 }
 
 // --- Render mečeva ---
@@ -152,7 +228,7 @@ function renderAllRounds() {
 function resetPredictions() {
   if (confirm("Da li ste sigurni da želite resetovati sva predviđanja?")) {
     tournamentData = {
-      roundOf16: JSON.parse(JSON.stringify(initialRoundOf16)),
+      roundOf16: generateRoundOf16(),
       quarterfinals: [
         { matchId: "qf-1", team1: null, team2: null, winner: null },
         { matchId: "qf-2", team1: null, team2: null, winner: null },
@@ -170,8 +246,25 @@ function resetPredictions() {
   }
 }
 
+// --- Dodajemo imena timovima u groupStandings ---
+function addTeamNamesToGroupStandings() {
+  for (const group in groupStandings) {
+    for (const position in groupStandings[group]) {
+      const teamData = groupStandings[group][position];
+      // Pronađi ime tima na osnovu reference
+      for (const teamName in teams) {
+        if (teams[teamName] === teamData) {
+          teamData.name = teamName;
+          break;
+        }
+      }
+    }
+  }
+}
+
 // --- Init ---
 function init() {
+  addTeamNamesToGroupStandings();
   loadTournamentData();
   renderAllRounds();
   document
