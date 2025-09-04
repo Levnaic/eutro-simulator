@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>EvroBasket 2025 Predikcija</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>EvroBasket 2025 Predikcija</h1>
+        <p>Izaberite ko će pobediti u nokaut fazi takmičenja</p>
+      </header>
+
+      <div class="instructions">
+        <h3>Uputstvo:</h3>
+        <ol>
+          <li>
+            Kliknite na "Izaberi pobednika" pored tima za koji želite
+            predviđanje.
+          </li>
+          <li>Pobednik će biti prebačen u sledeći krug takmičenja.</li>
+          <li>Nastavite izbor do finala.</li>
+          <li>
+            Možete resetovati predviđanja klikom na dugme "Resetuj predviđanja".
+          </li>
+        </ol>
+      </div>
+
+      <!-- Knockout faze -->
+      <div class="tournament-phase">
+        <h2 class="phase-title">Osmina finala (Round of 16)</h2>
+        <div class="match-container" id="round-of-16"></div>
+      </div>
+
+      <div class="tournament-phase">
+        <h2 class="phase-title">Četvrtfinale</h2>
+        <div class="match-container" id="quarterfinals"></div>
+      </div>
+
+      <div class="tournament-phase">
+        <h2 class="phase-title">Polufinale</h2>
+        <div class="match-container" id="semifinals"></div>
+      </div>
+
+      <div class="tournament-phase">
+        <h2 class="phase-title">Finale</h2>
+        <div class="match-container" id="finals"></div>
+      </div>
+
+      <button class="reset-btn" id="reset-btn">Resetuj predviđanja</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

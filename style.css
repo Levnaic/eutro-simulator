@@ -1,0 +1,106 @@
+body {
+  background-color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  color: #333;
+  padding: 20px;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: #0055a4;
+}
+
+.instructions {
+  background: #fffde7;
+  padding: 15px;
+  border-left: 4px solid #ffd600;
+  margin-bottom: 20px;
+}
+
+.phase-title {
+  background: #0055a4;
+  color: #fff;
+  padding: 10px;
+  border-radius: 5px 5px 0 0;
+  margin-bottom: 10px;
+}
+
+.match-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.match {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px;
+  width: 250px;
+}
+
+.team {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.team:last-child {
+  border-bottom: none;
+}
+
+.team-name {
+  flex-grow: 1;
+}
+
+.vs {
+  text-align: center;
+  padding: 5px 0;
+  font-weight: bold;
+}
+
+.select-winner {
+  background: #0055a4;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.select-winner:hover {
+  background: #003a73;
+}
+
+.winner {
+  background: #e1f5e1;
+  font-weight: bold;
+}
+
+.reset-btn {
+  background: #d9534f;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.reset-btn:hover {
+  background: #c9302c;
+}
